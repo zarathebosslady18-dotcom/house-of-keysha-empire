@@ -61,8 +61,23 @@ footer{padding:35px 0 48px;color:#9e8d8a;font-size:10px}.foot{display:flex;justi
 <article><h3>Can I commission content?</h3><p>Yes, you may submit a lawful creative or educational brief. Acceptance depends on scope, feasibility and written agreement.</p></article>
 <article><h3>Can I book an in-person appointment?</h3><p>This website does not arrange in-person sexual services, matchmaking or private encounters. Enquiries are limited to lawful creative, media and educational work.</p></article>
 </div></div></section>
-<section class="contact" id="contact"><div class="wrap contact-inner"><div class="eyebrow">House of Keysha · Dubai</div><h2>Make your approach.</h2><p>For editorial collaborations, digital media, educational content or brand enquiries, contact the House with a concise description of your project.</p><div class="actions"><a class="btn" href="mailto:hello@houseofkeysha.com?subject=House%20of%20Keysha%20Enquiry">Email the House ↗</a><a class="btn ghost" href="#vault">View the Digital Vault</a></div><p style="font-size:10px;margin-top:24px">Please do not send identity documents, payment details or sensitive personal information in an initial enquiry.</p></div></section>
+<section class="contact" id="contact"><div class="wrap contact-inner"><div class="eyebrow">House of Keysha · Dubai</div><h2>Make your approach.</h2><p>For editorial collaborations, digital media, educational content or brand enquiries, contact the House with a concise description of your project.</p><form id="enquiry" style="max-width:620px;margin:26px auto 0;text-align:left">
+<label for="project" style="display:block;color:var(--gold2);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px">Enquiry type</label>
+<select id="project" required style="width:100%;padding:14px;background:#10070b;color:var(--cream);border:1px solid var(--line);margin-bottom:14px"><option value="">Choose a project area</option><option>Editorial or creative collaboration</option><option>Digital media and production</option><option>Adult education content</option><option>Brand or press enquiry</option></select>
+<label for="message" style="display:block;color:var(--gold2);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px">Project summary</label>
+<textarea id="message" required maxlength="1200" placeholder="Briefly describe your project and what you need." style="width:100%;min-height:110px;padding:14px;background:#10070b;color:var(--cream);border:1px solid var(--line);resize:vertical"></textarea>
+<div class="actions" style="justify-content:center"><button class="btn" type="submit">Prepare enquiry text ↗</button><button class="btn ghost" type="button" id="copyEnquiry">Copy enquiry</button></div>
+<p id="enquiryStatus" aria-live="polite" style="font-size:11px;color:var(--gold2);margin-top:12px"></p></form>
+<p style="font-size:10px;margin-top:24px">This page prepares text on your device; it does not transmit or store your enquiry. Please do not include identity documents, payment details or sensitive personal information.</p></div></section>
 </main>
 <footer><div class="wrap"><div class="foot"><span>© <span id="year"></span> HOUSE OF KEYSHA EMPIRE</span><span>DUBAI · UNITED ARAB EMIRATES</span><span>ADULT AUDIENCES · 18+</span></div><p class="legal">House of Keysha is an independent creative and educational brand. This website is a brand presentation and catalogue preview; it does not process payments, sell access, arrange matchmaking or facilitate in-person sexual services. All enquiries are limited to lawful creative, media, editorial and educational projects. Age-restricted material, where applicable, must be hosted with appropriate age controls and comply with the laws and platform rules applicable to its distribution.</p></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+<script>
+const enquiryForm=document.getElementById('enquiry');
+const enquiryText=()=>`HOUSE OF KEYSHA ENQUIRY\\nType: ${document.getElementById('project').value}\\nProject: ${document.getElementById('message').value.trim()}`;
+const status=document.getElementById('enquiryStatus');
+async function copyEnquiry(){if(!document.getElementById('project').value||!document.getElementById('message').value.trim()){status.textContent='Choose a project area and add a short summary first.';return;}try{await navigator.clipboard.writeText(enquiryText());status.textContent='Enquiry copied. Paste it into your preferred contact channel.';}catch(e){status.textContent=enquiryText();}}
+document.getElementById('copyEnquiry').addEventListener('click',copyEnquiry);
+enquiryForm.addEventListener('submit',e=>{e.preventDefault();copyEnquiry();});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
