@@ -1,0 +1,14 @@
+{
+  "name": "house-of-keysha-staging-api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Staging-only lead intake API for House of Keysha Empire",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

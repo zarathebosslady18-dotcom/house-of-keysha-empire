@@ -74,10 +74,13 @@ footer{padding:35px 0 48px;color:#9e8d8a;font-size:10px}.foot{display:flex;justi
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
 const enquiryForm=document.getElementById('enquiry');
-const enquiryText=()=>`HOUSE OF KEYSHA ENQUIRY\\nType: ${document.getElementById('project').value}\\nProject: ${document.getElementById('message').value.trim()}`;
+const enquiryText=()=>`HOUSE OF KEYSHA ENQUIRY\nType: ${document.getElementById('project').value}\nProject: ${document.getElementById('message').value.trim()}`;
 const status=document.getElementById('enquiryStatus');
+const stagingApiBase=window.HOK_STAGING_API_BASE||'';
+function enquiryPayload(){return {enquiryType:document.getElementById('project').value,message:document.getElementById('message').value.trim(),source:'canonical_site'};}
+async function submitToStaging(){if(!stagingApiBase)return false;const response=await fetch(`${stagingApiBase}/api/leads`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(enquiryPayload())});if(!response.ok)throw new Error('staging_submit_failed');return response.json();}
 async function copyEnquiry(){if(!document.getElementById('project').value||!document.getElementById('message').value.trim()){status.textContent='Choose a project area and add a short summary first.';return;}try{await navigator.clipboard.writeText(enquiryText());status.textContent='Enquiry copied. Paste it into your preferred contact channel.';}catch(e){status.textContent=enquiryText();}}
 document.getElementById('copyEnquiry').addEventListener('click',copyEnquiry);
-enquiryForm.addEventListener('submit',e=>{e.preventDefault();copyEnquiry();});
+enquiryForm.addEventListener('submit',async e=>{e.preventDefault();if(!document.getElementById('project').value||!document.getElementById('message').value.trim()){status.textContent='Choose a project area and add a short summary first.';return;}try{const result=await submitToStaging();if(result&&result.ok){status.textContent=`Staging enquiry recorded as ${result.lead.id}. No live booking or payment was created.`;return;}}catch(error){}await copyEnquiry();});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script></body></html>
