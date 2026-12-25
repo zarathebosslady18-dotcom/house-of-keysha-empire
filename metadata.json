@@ -1,0 +1,6 @@
+{
+  "name": "House of Keysha",
+  "description": "Mistress Keysha — Dubai's elite private sessions with live booking calendar, fixed pricing, and context-aware AI concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

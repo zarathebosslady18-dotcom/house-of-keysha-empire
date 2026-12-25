@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A private client session booking request for House of Keysha Empire.",
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^HOK-[A-Z0-9]{4,12}$",
+          "description": "Unique booking reference code matching the document ID."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "pending", "confirmed", "completed", "cancelled"],
+          "description": "Workflow lifecycle status of the booking."
+        },
+        "depositPaid": {
+          "type": "boolean",
+          "description": "Whether the required 500 AED deposit has been received."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Client name or private handle."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "description": "Client WhatsApp phone number."
+        },
+        "slotDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "description": "Scheduled date in YYYY-MM-DD format or 'Flexible'."
+        },
+        "slotStartHour": {
+          "type": "integer",
+          "description": "Starting hour in 24-hour Dubai GST (12..23), or -1 when Flexible."
+        },
+        "hours": {
+          "type": "number",
+          "description": "Requested duration in hours (0.5 to 8)."
+        },
+        "packageId": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Matched signature package ID, or empty string for custom sessions."
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Human-readable package or custom session name."
+        },
+        "services": {
+          "type": "array",
+          "description": "Selected session services (max 20 items)."
+        },
+        "extras": {
+          "type": "array",
+          "description": "Selected optional add-ons (max 15 items)."
+        },
+        "outcall": {
+          "type": "boolean",
+          "description": "True if Dubai outcall travel is requested."
+        },
+        "totalAed": {
+          "type": "integer",
+          "description": "Total fixed quote in AED."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional client note or limits."
+        },
+        "staffNotes": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Private internal staff notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the booking was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "ref",
+        "status",
+        "depositPaid",
+        "name",
+        "phone",
+        "slotDate",
+        "slotStartHour",
+        "hours",
+        "packageId",
+        "packageName",
+        "services",
+        "extras",
+        "outcall",
+        "totalAed",
+        "note",
+        "staffNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AvailabilitySlot": {
+      "title": "AvailabilitySlot",
+      "description": "PII-free hourly schedule occupancy lock for the public booking calendar.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Calendar date in YYYY-MM-DD format."
+        },
+        "hour": {
+          "type": "integer",
+          "description": "Operating hour (12..23 GST)."
+        },
+        "state": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "blocked"],
+          "description": "Current occupancy state of the hour slot."
+        },
+        "bookingRef": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Associated booking reference, or empty string for staff blocks."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last slot update."
+        }
+      },
+      "required": ["date", "hour", "state", "bookingRef", "updatedAt"]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Publicly readable business settings configurable by authenticated staff.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9]{7,20}$",
+          "description": "Digits-only WhatsApp Business phone number (international format)."
+        },
+        "businessLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display brand name for WhatsApp handoff."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest settings update."
+        }
+      },
+      "required": ["whatsappNumber", "businessLabel", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized staff user record for /staff dashboard access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the staff member."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified email address of the staff member."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "staff"],
+          "description": "Staff authorization role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when staff access was granted."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingRef}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private booking requests created by clients and managed exclusively by authenticated staff."
+    },
+    "/availability_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/AvailabilitySlot" },
+      "description": "Public PII-free hourly calendar locks preventing double-bookings."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PublicSettings" },
+      "description": "Configurable public settings (doc ID 'public') editable only by authenticated staff."
+    },
+    "/staff/{uid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Authorized staff registry for protected /staff dashboard access."
+    }
+  }
+}

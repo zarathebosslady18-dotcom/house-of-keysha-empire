@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: house-of-keysha-staging-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: HOK_STAGING_ADMIN_TOKEN
+        sync: false
+      - key: HOK_ALLOWED_ORIGIN
+        sync: false
