@@ -51,6 +51,19 @@ export function loadServerFirebaseConfig(
     };
   }
 
+  // When deployment-specific Firebase selectors are present but incomplete,
+  // do not fall back to the checked-in AI Studio applet configuration. That
+  // fallback could silently point staging at the wrong Firebase project.
+  if (envApiKey || envProjectId || envDatabaseId !== '(default)') {
+    return {
+      apiKey: '',
+      projectId: '',
+      firestoreDatabaseId: envDatabaseId || '(default)',
+      bootstrapAdminEmail,
+      source: 'unconfigured',
+    };
+  }
+
   try {
     const configPath = path.resolve(cwd, 'firebase-applet-config.json');
     if (fs.existsSync(configPath)) {

@@ -10,7 +10,7 @@ export interface ClientFirebaseRuntimeConfig {
   messagingSenderId: string;
   appId: string;
   firestoreDatabaseId: string;
-  source: 'env' | 'applet-config';
+  source: 'env' | 'applet-config' | 'unconfigured';
 }
 
 export function resolveClientEnvironment(): AppEnvironment {
@@ -48,6 +48,22 @@ export function resolveClientFirebaseConfig(): ClientFirebaseRuntimeConfig {
       appId: envAppId!,
       firestoreDatabaseId: envDatabaseId || '(default)',
       source: 'env',
+    };
+  }
+
+  // A staging project selector without its matching web config must never
+  // fall back to the checked-in AI Studio project. Keep Firebase pointed at
+  // the selected project while exposing an honest unconfigured state.
+  if (resolveClientEnvironment() === 'staging' && envProjectId) {
+    return {
+      apiKey: '',
+      authDomain: envAuthDomain || `${envProjectId}.firebaseapp.com`,
+      projectId: envProjectId,
+      storageBucket: envStorageBucket || `${envProjectId}.firebasestorage.app`,
+      messagingSenderId: envSenderId || '',
+      appId: envAppId || 'staging-unconfigured',
+      firestoreDatabaseId: envDatabaseId || '(default)',
+      source: 'unconfigured',
     };
   }
 
